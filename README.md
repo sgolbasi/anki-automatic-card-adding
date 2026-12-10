@@ -1,12 +1,12 @@
 # Anki Cards
 
-Turn what you learn in ChatGPT or another AI chat into Anki flashcards. Ask your assistant to make a CSV, save it, and run one command to add and sync the cards to your AnkiWeb deck.
+Turn what you learn in ChatGPT or another AI chat into Anki flashcards. A local coding assistant with terminal access can add and sync a card for you. In a text-only chat, ask for a CSV and import it yourself.
 
 Anki Cards runs in the macOS terminal with Python 3.12. It uses macOS Keychain for one-time sign-in.
 
-## Quick start
+## One-time setup
 
-With Python 3.12 and [pipx](https://pipx.pypa.io/) installed, download the wheel from the GitHub release. In Terminal, run the following from the directory containing the wheel. Quit Anki desktop before running `init`.
+With Python 3.12 and pipx installed, download the `.whl` file from the v0.1.0 release. In Terminal, run the following from the directory containing the wheel. Quit Anki desktop before running `init`. [pipx](https://pipx.pypa.io/) · [Download v0.1.0](https://github.com/sgolbasi/anki-automatic-card-adding/releases/tag/v0.1.0)
 
 ```sh
 pipx install --python python3.12 ./anki_cards-0.1.0-py3-none-any.whl
@@ -17,9 +17,17 @@ anki-cards decks
 
 `init` prompts for your AnkiWeb email and password with input hidden. It saves the sync key in macOS Keychain and downloads the collection to `~/Library/Application Support/anki-cards/collection/collection.anki2`. Later commands use that copy and the saved key. macOS may ask you to allow Keychain access.
 
-`decks` lists the decks in your local copy. Use an existing deck name in the import command.
+## Add a card from your current chat
 
-When you learn something worth reviewing, ask your assistant:
+Say you just learned **pourtant** and have a **French** deck. Ask your local coding assistant:
+
+> Add an Anki card for « pourtant » to my French deck. Use this conversation to write the back, then sync the card with `anki-cards`.
+
+The assistant can use the current conversation to write the front and back, save them as a UTF-8 CSV, and run `anki-cards add --deck French --input <csv-file>` to add and sync the card. The front could be `pourtant` and the back `yet; however. Il pleuvait, pourtant elle est sortie.` Use `anki-cards decks` to check the name of your existing deck.
+
+## Import a CSV manually
+
+If your chat can only generate text, ask it for the same CSV:
 
 > Turn what I just learned into Anki flashcards. Return only a UTF-8 CSV with the headers `Front,Back`, one question and answer per row.
 
