@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anki-cards"
+dynamic = ["version"]
+description = "Add flashcards from ChatGPT and other AI chats to AnkiWeb via CSV."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = ["anki==26.9.5", "keyring==25.7.0"]
+
+[project.scripts]
+anki-cards = "anki_import:main"
+
+[tool.hatch.version]
+path = "anki_import.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["anki_import.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    ".gitignore",
+    "anki_import.py",
+    "cards.csv",
+    "LICENSE",
+    "pyproject.toml",
+    "README.md",
+    "RELEASE_NOTES.md",
+    "THIRD_PARTY_NOTICES.md",
+]

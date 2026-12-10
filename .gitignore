@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.anki-poc/
+*.anki2*
+dist/
+build/
+*.egg-info/
