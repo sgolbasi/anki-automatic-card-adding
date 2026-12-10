@@ -1,6 +1,8 @@
 # Anki Cards
 
-Turn what you learn in ChatGPT or another AI chat into Anki flashcards. A local coding assistant with terminal access can add and sync a card for you. In a text-only chat, ask for a CSV and import it yourself.
+> Use `anki-cards` to add **pourtant** to my **French** deck as a structured flashcard that includes the usage note we just discussed.
+
+Ask your local coding assistant right in the conversation where you learned something. It uses the chat to write the card and runs `anki-cards` to sync it to your existing AnkiWeb deck.
 
 Anki Cards runs in the macOS terminal with Python 3.12. It uses macOS Keychain for one-time sign-in.
 
@@ -17,17 +19,9 @@ anki-cards decks
 
 `init` prompts for your AnkiWeb email and password with input hidden. It saves the sync key in macOS Keychain and downloads the collection to `~/Library/Application Support/anki-cards/collection/collection.anki2`. Later commands use that copy and the saved key. macOS may ask you to allow Keychain access.
 
-## Add a card from your current chat
-
-Say you just learned **pourtant** and have a **French** deck. Ask your local coding assistant:
-
-> Add an Anki card for « pourtant » to my French deck. Use this conversation to write the back, then sync the card with `anki-cards`.
-
-The assistant can use the current conversation to write the front and back, save them as a UTF-8 CSV, and run `anki-cards add --deck French --input <csv-file>` to add and sync the card. The front could be `pourtant` and the back `yet or however. Il pleuvait, pourtant elle est sortie.` Use `anki-cards decks` to check the name of your existing deck.
-
 ## Import a CSV manually
 
-If your chat can only generate text, ask it for the same CSV:
+If your chat can only generate text, ask it for a CSV:
 
 > Turn what I just learned into Anki flashcards. Return only a UTF-8 CSV with the headers `Front,Back`, one question and answer per row.
 
