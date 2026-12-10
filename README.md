@@ -6,10 +6,10 @@ Anki Cards runs in the macOS terminal with Python 3.12. It uses macOS Keychain f
 
 ## One-time setup
 
-With Python 3.12 and pipx installed, download the `.whl` file from the v0.1.0 release. In Terminal, run the following from the directory containing the wheel. Quit Anki desktop before running `init`. [pipx](https://pipx.pypa.io/) · [Download v0.1.0](https://github.com/sgolbasi/anki-automatic-card-adding/releases/tag/v0.1.0)
+With Python 3.12 and pipx installed, download the `.whl` file from the v0.1.1 release. In Terminal, run the following from the directory containing the wheel. Quit Anki desktop before running `init`. [pipx](https://pipx.pypa.io/) · [Download v0.1.1](https://github.com/sgolbasi/anki-automatic-card-adding/releases/tag/v0.1.1)
 
 ```sh
-pipx install --python python3.12 ./anki_cards-0.1.0-py3-none-any.whl
+pipx install --python python3.12 ./anki_cards-0.1.1-py3-none-any.whl
 anki-cards --version
 anki-cards init
 anki-cards decks
@@ -23,7 +23,7 @@ Say you just learned **pourtant** and have a **French** deck. Ask your local cod
 
 > Add an Anki card for « pourtant » to my French deck. Use this conversation to write the back, then sync the card with `anki-cards`.
 
-The assistant can use the current conversation to write the front and back, save them as a UTF-8 CSV, and run `anki-cards add --deck French --input <csv-file>` to add and sync the card. The front could be `pourtant` and the back `yet; however. Il pleuvait, pourtant elle est sortie.` Use `anki-cards decks` to check the name of your existing deck.
+The assistant can use the current conversation to write the front and back, save them as a UTF-8 CSV, and run `anki-cards add --deck French --input <csv-file>` to add and sync the card. The front could be `pourtant` and the back `yet or however. Il pleuvait, pourtant elle est sortie.` Use `anki-cards decks` to check the name of your existing deck.
 
 ## Import a CSV manually
 
@@ -35,8 +35,8 @@ Save the output as `cards.csv` in your current directory. For a test run, you ca
 
 ```csv
 Front,Back
-CSV bağlantı testi 1,UTF-8 örnek kart
-CSV bağlantı testi 2,İkinci örnek kart
+What is active recall?,Retrieving information from memory without looking at the answer.
+What is spaced repetition?,Reviewing information at increasing intervals.
 ```
 
 ```sh
@@ -56,7 +56,7 @@ anki-cards sync
 
 If AnkiWeb requires a full upload or download, the command reports the requested direction and stops. It keeps the local collection and any pending cards.
 
-To check the sample import, look for **CSV bağlantı testi 1** and **CSV bağlantı testi 2** in your **Test** deck. A repeat import should add zero. [AnkiWeb Search](https://ankiweb.net/search)
+To check the sample import, look for **What is active recall?** and **What is spaced repetition?** in your **Test** deck. A repeat import should add zero. [AnkiWeb Search](https://ankiweb.net/search)
 
 ## License
 

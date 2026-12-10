@@ -24,7 +24,7 @@ from anki.errors import NetworkError, SyncError, SyncErrorKind
 from anki.stdmodels import get_stock_notetypes
 from anki.sync import SyncAuth, SyncOutput
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 DATA_DIR = Path.home() / "Library" / "Application Support" / "anki-cards"
 KEYCHAIN_SERVICE = "anki-cards"
 BASIC_STOCK_KIND = 1
